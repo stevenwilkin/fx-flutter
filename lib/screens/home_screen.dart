@@ -10,18 +10,21 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Home'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const ConfigurationScreen(),
+                ),
+              );
+            },
+          ),
+        ],
       ),
-      body: Center(
-        child: ElevatedButton(
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const ConfigurationScreen()),
-            );
-          },
-          child: const Text('Configuration'),
-        ),
-      ),
+      body: const Center(child: Text('Hello World!')),
     );
   }
 }
