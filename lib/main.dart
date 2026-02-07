@@ -13,8 +13,10 @@ void main() async {
   final prefs = await SharedPreferences.getInstance();
   final settings = Settings(prefs);
   final currencyConverter = CurrencyConverter();
+  const apiUrl = String.fromEnvironment('API_URL');
+
   final fxRates = FxRates(
-    apiUrl: String.fromEnvironment('API_URL'),
+    apiUrl: apiUrl,
     settings: settings,
     currencyConverter: currencyConverter,
   );
