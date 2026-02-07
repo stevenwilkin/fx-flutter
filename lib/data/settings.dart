@@ -5,6 +5,7 @@ import '../currency/currency_code.dart';
 
 class Settings extends ChangeNotifier {
   static const String _currencyCodesKey = 'currency_codes';
+  static const String _fxRatesKey = 'fx_rates';
 
   final SharedPreferences _prefs;
 
@@ -35,5 +36,14 @@ class Settings extends ChangeNotifier {
       await _prefs.setStringList(_currencyCodesKey, codes);
       notifyListeners();
     }
+  }
+
+  String? getFxRates() {
+    return _prefs.getString(_fxRatesKey);
+  }
+
+  Future<void> setFxRates(String ratesJson) async {
+    await _prefs.setString(_fxRatesKey, ratesJson);
+    notifyListeners();
   }
 }
