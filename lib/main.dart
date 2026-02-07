@@ -1,15 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:fx/currency/currency_converter.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'data/settings.dart';
 import 'screens/home_screen.dart';
+import 'services/fx_rates.dart';
 
 void main() async {
-  const apiUrl = String.fromEnvironment('API_URL');
   WidgetsFlutterBinding.ensureInitialized();
+
   final prefs = await SharedPreferences.getInstance();
-  runApp(MainApp(settings: Settings(prefs)));
+  final settings = Settings(prefs);
+  final currencyConverter = CurrencyConverter();
+  final fxRates = FxRates(
+    apiUrl: String.fromEnvironment('API_URL'),
+    settings: settings,
+    currencyConverter: currencyConverter,
+  );
+
+  runApp(MainApp(settings: settings));
 }
 
 class MainApp extends StatelessWidget {
