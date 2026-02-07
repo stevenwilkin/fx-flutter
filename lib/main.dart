@@ -6,6 +6,7 @@ import 'data/settings.dart';
 import 'screens/home_screen.dart';
 
 void main() async {
+  const apiUrl = String.fromEnvironment('API_URL');
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
   runApp(MainApp(settings: Settings(prefs)));
