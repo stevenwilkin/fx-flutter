@@ -31,9 +31,7 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider.value(
       value: settings,
-      child: MaterialApp(
-        home: const HomeScreen(),
-      ),
+      child: MaterialApp(home: const HomeScreen()),
     );
   }
 }
