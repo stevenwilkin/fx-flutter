@@ -25,18 +25,26 @@ void main() async {
 
   Timer.periodic(const Duration(minutes: 1), (_) => fxRates.update());
 
-  runApp(MainApp(settings: settings));
+  runApp(MainApp(settings: settings, currencyConverter: currencyConverter));
 }
 
 class MainApp extends StatelessWidget {
   final Settings settings;
+  final CurrencyConverter currencyConverter;
 
-  const MainApp({super.key, required this.settings});
+  const MainApp({
+    super.key,
+    required this.settings,
+    required this.currencyConverter,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider.value(
-      value: settings,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: settings),
+        Provider.value(value: currencyConverter),
+      ],
       child: MaterialApp(home: const HomeScreen()),
     );
   }
