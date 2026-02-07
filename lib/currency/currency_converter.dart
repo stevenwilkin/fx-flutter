@@ -15,6 +15,14 @@ class CurrencyConverter {
   }
 
   double valueIn(CurrencyCode code) {
-    return 1;
+    if (rates == null || inputCurrency == null || inputQuantity == null) {
+      return 0;
+    }
+    final inputRate = rates![inputCurrency!];
+    final targetRate = rates![code];
+    if (inputRate == null || targetRate == null) {
+      return 0;
+    }
+    return inputQuantity! * targetRate / inputRate;
   }
 }
