@@ -36,10 +36,11 @@ class FxRates {
     return response.body;
   }
 
-  void update() async {
-    final json = await get();
-    final rates = parseJSON(json);
-    currencyConverter.setRates(rates);
-    settings.setFxRates(json);
+  void update() {
+    get().then((String json) {
+      final rates = parseJSON(json);
+      currencyConverter.setRates(rates);
+      settings.setFxRates(json);
+    });
   }
 }
