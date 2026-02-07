@@ -71,7 +71,12 @@ class _HomeScreenState extends State<HomeScreen> {
                           prefixText: currencyMeta[selectedCodes[index]]!.symbol,
                         ),
                         onChanged: (value) {
-                          // TODO: handle value change
+                          context.read<Settings>().setInputCurrency(
+                            selectedCodes[index],
+                          );
+                          context.read<Settings>().setInputQuantity(
+                            double.tryParse(value) ?? 0,
+                          );
                         },
                       ),
                     )
