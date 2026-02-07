@@ -70,6 +70,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         decoration: InputDecoration(
                           prefixText: currencyMeta[selectedCodes[index]]!.symbol,
                         ),
+                        onChanged: (value) {
+                          // TODO: handle value change
+                        },
                       ),
                     )
                   else
