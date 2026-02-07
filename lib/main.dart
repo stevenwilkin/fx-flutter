@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:fx/currency/currency_converter.dart';
 import 'package:provider/provider.dart';
@@ -20,6 +22,8 @@ void main() async {
     settings: settings,
     currencyConverter: currencyConverter,
   );
+
+  Timer.periodic(const Duration(minutes: 1), (_) => fxRates.update());
 
   runApp(MainApp(settings: settings));
 }
