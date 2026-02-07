@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../currency/currency_meta.dart';
 import '../data/settings.dart';
 import 'configuration_screen.dart';
 
@@ -52,7 +53,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   : null,
               padding:
                   const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: Text(selectedCodes[index].name),
+              child: Row(
+                children: [
+                  Text(selectedCodes[index].name),
+                  const Spacer(),
+                  Text(currencyMeta[selectedCodes[index]]!.symbol),
+                ],
+              ),
             ),
           );
         },
