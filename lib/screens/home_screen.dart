@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../currency/currency_meta.dart';
@@ -57,7 +58,19 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Text(selectedCodes[index].name),
                   const Spacer(),
-                  Text(currencyMeta[selectedCodes[index]]!.symbol),
+                  if (isSelected)
+                    Expanded(
+                      child: TextField(
+                        autofocus: true,
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        textAlign: TextAlign.right,
+                      ),
+                    )
+                  else
+                    Text(currencyMeta[selectedCodes[index]]!.symbol),
                 ],
               ),
             ),
