@@ -4,8 +4,15 @@ import 'package:provider/provider.dart';
 import '../data/settings.dart';
 import 'configuration_screen.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int? _selectedIndex;
 
   @override
   Widget build(BuildContext context) {
@@ -32,9 +39,21 @@ class HomeScreen extends StatelessWidget {
       body: ListView.builder(
         itemCount: selectedCodes.length,
         itemBuilder: (context, index) {
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: Text(selectedCodes[index].name),
+          final isSelected = _selectedIndex == index;
+          return GestureDetector(
+            onTap: () {
+              setState(() {
+                _selectedIndex = isSelected ? null : index;
+              });
+            },
+            child: Container(
+              color: isSelected
+                  ? Theme.of(context).colorScheme.primaryContainer
+                  : null,
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Text(selectedCodes[index].name),
+            ),
           );
         },
       ),
