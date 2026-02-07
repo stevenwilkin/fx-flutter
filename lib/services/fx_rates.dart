@@ -15,7 +15,21 @@ class FxRates {
     required this.apiUrl,
     required this.settings,
     required this.currencyConverter,
-  });
+  }) {
+    final json = settings.getFxRates();
+    if (json != null) {
+      final rates = parseJSON(json);
+      currencyConverter.setRates(rates);
+    }
+  }
+
+  Map<CurrencyCode, double> parseJSON(String json) {
+    final Map<String, dynamic> decoded = jsonDecode(json);
+    return decoded.map(
+      (key, value) =>
+          MapEntry(CurrencyCode.values.byName(key), (value as num).toDouble()),
+    );
+  }
 
   Future<String> get() async {
     final response = await http.get(Uri.parse(apiUrl));
@@ -24,13 +38,7 @@ class FxRates {
 
   void update() async {
     final json = await get();
-
-    final Map<String, dynamic> decoded = jsonDecode(json);
-    final rates = decoded.map(
-      (key, value) =>
-          MapEntry(CurrencyCode.values.byName(key), (value as num).toDouble()),
-    );
-
+    final rates = parseJSON(json);
     currencyConverter.setRates(rates);
     settings.setFxRates(json);
   }
