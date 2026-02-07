@@ -1,18 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import 'data/settings.dart';
 import 'screens/home_screen.dart';
 
-void main() {
-  runApp(const MainApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
+  runApp(MainApp(settings: Settings(prefs)));
 }
 
 class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+  final Settings settings;
+
+  const MainApp({super.key, required this.settings});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: const HomeScreen(),
+    return ChangeNotifierProvider.value(
+      value: settings,
+      child: MaterialApp(
+        home: const HomeScreen(),
+      ),
     );
   }
 }
