@@ -67,6 +67,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           FilteringTextInputFormatter.digitsOnly,
                         ],
                         textAlign: TextAlign.right,
+                        decoration: InputDecoration(
+                          prefixText: currencyMeta[selectedCodes[index]]!.symbol,
+                        ),
                       ),
                     )
                   else
