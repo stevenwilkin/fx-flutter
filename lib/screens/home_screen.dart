@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:fx/currency/currency_converter.dart';
 import 'package:provider/provider.dart';
 
 import '../currency/currency_meta.dart';
@@ -71,6 +72,10 @@ class _HomeScreenState extends State<HomeScreen> {
                           prefixText: currencyMeta[selectedCodes[index]]!.symbol,
                         ),
                         onChanged: (value) {
+                          context.read<CurrencyConverter>().setInput(
+                            selectedCodes[index],
+                            double.tryParse(value) ?? 0,
+                          );
                           context.read<Settings>().setInputCurrency(
                             selectedCodes[index],
                           );
