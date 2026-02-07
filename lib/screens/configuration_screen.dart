@@ -18,9 +18,15 @@ class ConfigurationScreen extends StatelessWidget {
         itemCount: currencies.length,
         itemBuilder: (context, index) {
           final currency = currencies[index];
-          return ListTile(
-            title: Text(currency.code),
-            subtitle: Text(currency.name),
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Row(
+              children: [
+                Text(currency.code),
+                const SizedBox(width: 16),
+                Text(currency.name),
+              ],
+            ),
           );
         },
       ),
