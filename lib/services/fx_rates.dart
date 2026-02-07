@@ -27,9 +27,14 @@ class FxRates {
 
   Map<CurrencyCode, double> parseJSON(String json) {
     final Map<String, dynamic> decoded = jsonDecode(json);
-    return decoded.map(
-      (key, value) =>
-          MapEntry(CurrencyCode.values.byName(key), (value as num).toDouble()),
+    final validNames = CurrencyCode.values.map((c) => c.name).toSet();
+    return Map.fromEntries(
+      decoded.entries
+          .where((e) => validNames.contains(e.key))
+          .map((e) => MapEntry(
+                CurrencyCode.values.byName(e.key),
+                (e.value as num).toDouble(),
+              )),
     );
   }
 
