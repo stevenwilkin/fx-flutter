@@ -21,6 +21,8 @@ class FxRates {
       final rates = parseJSON(json);
       currencyConverter.setRates(rates);
     }
+
+    update();
   }
 
   Map<CurrencyCode, double> parseJSON(String json) {
