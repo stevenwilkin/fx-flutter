@@ -38,13 +38,21 @@ class FxRates {
     );
   }
 
-  Future<String> get() async {
-    final response = await http.get(Uri.parse(apiUrl));
-    return response.body;
+  Future<String?> get() async {
+    try {
+      final response = await http.get(Uri.parse(apiUrl));
+      if (response.statusCode == 200) {
+        return response.body;
+      }
+      return null;
+    } catch (_) {
+      return null;
+    }
   }
 
   void update() {
-    get().then((String json) {
+    get().then((String? json) {
+      if (json == null) return;
       final rates = parseJSON(json);
       currencyConverter.setRates(rates);
       settings.setFxRates(json);
