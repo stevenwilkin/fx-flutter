@@ -80,5 +80,45 @@ void main() {
       expect(codes, contains(CurrencyCode.USD));
       expect(codes, contains(CurrencyCode.EUR));
     });
+
+    test('notifyListeners is called when adding a currency code', () async {
+      var notified = false;
+      settings.addListener(() => notified = true);
+
+      await settings.addCurrencyCode(CurrencyCode.USD);
+
+      expect(notified, isTrue);
+    });
+
+    test('notifyListeners is not called when adding a duplicate', () async {
+      await settings.addCurrencyCode(CurrencyCode.USD);
+
+      var notified = false;
+      settings.addListener(() => notified = true);
+
+      await settings.addCurrencyCode(CurrencyCode.USD);
+
+      expect(notified, isFalse);
+    });
+
+    test('notifyListeners is called when removing a currency code', () async {
+      await settings.addCurrencyCode(CurrencyCode.USD);
+
+      var notified = false;
+      settings.addListener(() => notified = true);
+
+      await settings.removeCurrencyCode(CurrencyCode.USD);
+
+      expect(notified, isTrue);
+    });
+
+    test('notifyListeners is not called when removing a code not present', () async {
+      var notified = false;
+      settings.addListener(() => notified = true);
+
+      await settings.removeCurrencyCode(CurrencyCode.USD);
+
+      expect(notified, isFalse);
+    });
   });
 }
