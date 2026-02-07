@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../data/settings.dart';
 import 'configuration_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -7,6 +9,8 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final selectedCodes = context.watch<Settings>().getCurrencyCodes();
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Home'),
@@ -25,7 +29,15 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: const Center(child: Text('Hello World!')),
+      body: ListView.builder(
+        itemCount: selectedCodes.length,
+        itemBuilder: (context, index) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Text(selectedCodes[index].name),
+          );
+        },
+      ),
     );
   }
 }
