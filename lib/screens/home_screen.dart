@@ -69,7 +69,14 @@ class _HomeScreenState extends State<HomeScreen> {
                         ],
                         textAlign: TextAlign.right,
                         decoration: InputDecoration(
-                          prefixText: currencyMeta[selectedCodes[index]]!.symbol,
+                          prefixText:
+                              currencyMeta[selectedCodes[index]]!.symbol,
+                          hintText: context
+                              .read<CurrencyConverter>()
+                              .valueIn(selectedCodes[index])
+                              .toStringAsFixed(
+                                currencyMeta[selectedCodes[index]]!.precision,
+                              ),
                         ),
                         onChanged: (value) {
                           context.read<CurrencyConverter>().setInput(
