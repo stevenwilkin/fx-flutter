@@ -86,7 +86,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     )
                   else
-                    Text(currencyMeta[selectedCodes[index]]!.symbol),
+                    Text(
+                      '${currencyMeta[selectedCodes[index]]!.symbol} ${context.read<CurrencyConverter>().valueIn(selectedCodes[index]).toStringAsFixed(currencyMeta[selectedCodes[index]]!.precision)}',
+                    ),
                 ],
               ),
             ),
