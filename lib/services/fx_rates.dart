@@ -16,6 +16,14 @@ class FxRates {
     required this.settings,
     required this.currencyConverter,
   }) {
+    if (settings.getInputCurrency() != null &&
+        settings.getInputQuantity() != null) {
+      currencyConverter.setInput(
+        settings.getInputCurrency()!,
+        settings.getInputQuantity()!,
+      );
+    }
+
     final json = settings.getFxRates();
     if (json != null) {
       final rates = parseJSON(json);
