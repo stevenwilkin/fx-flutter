@@ -45,7 +45,10 @@ class MainApp extends StatelessWidget {
         ChangeNotifierProvider.value(value: settings),
         Provider.value(value: currencyConverter),
       ],
-      child: MaterialApp(home: const HomeScreen()),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: const HomeScreen(),
+      ),
     );
   }
 }
